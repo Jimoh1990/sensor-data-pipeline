@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sensor-consumer
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sensor-consumer
+  template:
+    metadata:
+      labels:
+        app: sensor-consumer
+    spec:
+      containers:
+        - name: consumer
+          image: gcr.io/global-song-473308-u1/sensor-consumer:v1
+          env:
+            - name: PUBSUB_SUB
+              value: "sensor-data-sub"
+            - name: BQ_DATASET
+              value: "sensor_data"
+            - name: BQ_TABLE
+              value: "readings"
+            - name: GCP_PROJECT
+              value: "global-song-473308-u1"
+          resources:
+            requests:
+              memory: "200Mi"
+              cpu: "500m"
+            limits:
+              memory: "500Mi"
+              cpu: "1"
+
